@@ -39,8 +39,8 @@ class GameObject:
 
     def draw(self):
         """Отрисовка объекта — переопределяется в дочерних классах."""
-        raise NotImplementedError("Метод draw() должен быть реализован "
-                                  "в дочернем классе.")
+        raise NotImplementedError('Метод draw() должен быть реализован '
+                                  'в дочернем классе.')
 
 
 class Apple(GameObject):

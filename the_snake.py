@@ -46,8 +46,9 @@ class GameObject:
 class Apple(GameObject):
     """Яблоко: хранит координаты и появляется в случайной клетке."""
 
-    def __init__(self, body_color=APPLE_COLOR, occupied_cells=None):
-        super().__init__(body_color=body_color)
+    def __init__(self, position=CENTER_POSITION,
+                 body_color=APPLE_COLOR, occupied_cells=None):
+        super().__init__(position, body_color)
         self.randomize_position(occupied_cells)
 
     def randomize_position(self, occupied_cells=None):
@@ -70,13 +71,13 @@ class Apple(GameObject):
 class Snake(GameObject):
     """Змейка: сегменты, движение, рост и отрисовка."""
 
-    def __init__(self, body_color=SNAKE_COLOR):
-        super().__init__(body_color=body_color)
+    def __init__(self, position=CENTER_POSITION, body_color=SNAKE_COLOR):
+        super().__init__(position, body_color)
         self.length = 1
-        self.positions = [CENTER_POSITION]
+        self.positions = [position]
         self.direction = RIGHT
         self.next_direction = None
-        self.last = self.position
+        self.last = position
 
     def get_head_position(self):
         """Возвращает координаты головы змейки."""
